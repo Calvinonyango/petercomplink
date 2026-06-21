@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+  <title>Petercomplink Enterprise · ICT Training</title>
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      background: #f5f9fc;
+      color: #1e2b37;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1.5rem 2rem;
+    }
+
+    /* header / brand */
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 1rem 2rem;
+      border-radius: 60px;
+      box-shadow: 0 8px 20px rgba(0, 20, 30, 0.06);
+      margin-bottom: 2rem;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #0b2b40;
+    }
+
+    .logo span {
+      background: #0b2b40;
+      color: #f0c27f;
+      padding: 0.1rem 0.8rem;
+      border-radius: 40px;
+      font-size: 1rem;
+      margin-left: 6px;
+    }
+
+    .logo small {
+      display: block;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: #3a5b6e;
+      letter-spacing: 1px;
+    }
+
+    .contact-cta {
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .phone-badge {
+      background: #e8f0f5;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      color: #0b2b40;
+      font-size: 0.95rem;
+    }
+
+    .phone-badge i {
+      color: #c27f2e;
+      margin-right: 8px;
+    }
+
+    .btn {
+      background: #0b2b40;
+      border: none;
+      color: white;
+      padding: 0.6rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: 0.2s;
+      text-decoration: none;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #0b2b40;
+      color: #0b2b40;
+    }
+
+    .btn-outline:hover {
+      background: #0b2b40;
+      color: white;
+    }
+
+    .btn:hover {
+      background: #1d4a63;
+      transform: scale(1.02);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 2.5rem;
+      background: white;
+      padding: 2.5rem 2.5rem;
+      border-radius: 48px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.02);
+      margin-bottom: 3rem;
+      align-items: center;
+    }
+
+    .hero-text h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #0b2b40;
+    }
+
+    .hero-text .highlight {
+      color: #b57d3a;
+      background: #fcf3e1;
+      padding: 0 10px;
+      border-radius: 30px;
+      display: inline-block;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      margin: 1.5rem 0 1.8rem;
+      color: #2d4a5c;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.2rem 0;
+    }
+
+    .service-tag {
+      background: #edf4f9;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #13455e;
+    }
+
+    .hero-video {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 16px 40px rgba(0, 20, 30, 0.08);
+      background: #dce6ed;
+      aspect-ratio: 16/9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* services grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: #0b2b40;
+    }
+
+    .section-sub {
+      color: #3f637a;
+      margin-bottom: 2rem;
+      border-left: 6px solid #b57d3a;
+      padding-left: 1.2rem;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.8rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 1.8rem 1.5rem;
+      border-radius: 32px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02);
+      transition: 0.25s ease;
+      border: 1px solid #eaf1f7;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: #b57d3a;
+      box-shadow: 0 12px 28px rgba(0, 20, 30, 0.08);
+    }
+
+    .service-card i {
+      font-size: 2.4rem;
+      color: #b57d3a;
+      background: #f4ede2;
+      padding: 0.6rem;
+      border-radius: 20px;
+      margin-bottom: 1rem;
+    }
+
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #2e4d62;
+      font-size: 0.95rem;
+    }
+
+    /* note & online section */
+    .dual-panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.2rem;
+      margin: 3rem 0 2.5rem;
+    }
+
+    .panel {
+      background: white;
+      padding: 2rem 2rem;
+      border-radius: 40px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.02);
+      border: 1px solid #e8f0f5;
+    }
+
+    .panel h3 {
+      font-size: 1.7rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+      color: #0b2b40;
+    }
+
+    .panel h3 i {
+      color: #b57d3a;
+      font-size: 2rem;
+    }
+
+    .note-download {
+      background: #f4f9fe;
+      padding: 1.2rem;
+      border-radius: 28px;
+      margin: 1.2rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .note-download span {
+      font-weight: 500;
+    }
+
+    .download-btn {
+      background: #0b2b40;
+      color: white;
+      border: none;
+      padding: 0.5rem 1.4rem;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    .download-btn i {
+      margin-right: 6px;
+    }
+
+    .download-btn:hover {
+      background: #2b5775;
+    }
+
+    .question-box {
+      background: #f2f7fb;
+      border-radius: 28px;
+      padding: 1.5rem 1.8rem;
+      margin-top: 1.8rem;
+    }
+
+    .question-box textarea {
+      width: 100%;
+      border: 1px solid #cbdde8;
+      border-radius: 28px;
+      padding: 1rem;
+      font-family: inherit;
+      resize: vertical;
+      background: white;
+      font-size: 1rem;
+    }
+
+    .question-box .btn {
+      margin-top: 0.8rem;
+      background: #b57d3a;
+      border: none;
+    }
+
+    .question-box .btn:hover {
+      background: #9f672d;
+    }
+
+    .ask-feedback {
+      margin-top: 0.6rem;
+      color: #1b6d46;
+      font-weight: 500;
+    }
+
+    /* video embed / online class */
+    .online-class {
+      background: #eef4f9;
+      border-radius: 32px;
+      padding: 0.5rem;
+    }
+
+    .online-class iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 28px;
+      border: 0;
+      background: #0b1f2b;
+    }
+
+    .online-class p {
+      margin: 0.8rem 0 0 0.5rem;
+      font-weight: 500;
+      color: #154257;
+    }
+
+    /* footer */
+    .footer {
+      margin-top: 3.5rem;
+      border-top: 1px solid #dbe6ef;
+      padding: 2rem 0 0.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer .contact-info {
+      font-size: 1rem;
+      background: #eef4f9;
+      padding: 0.7rem 1.8rem;
+      border-radius: 60px;
+    }
+
+    .footer .contact-info i {
+      margin: 0 6px 0 12px;
+      color: #b57d3a;
+    }
+
+    .footer small {
+      color: #3a637b;
+    }
+
+    /* responsive */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 1.8rem;
+      }
+
+      .dual-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.8rem;
+        border-radius: 40px;
+        padding: 1.5rem;
+      }
+
+      .contact-cta {
+        justify-content: flex-start;
+      }
+
+      .hero-text h2 {
+        font-size: 2.2rem;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .container {
+        padding: 1rem;
+      }
+
+      .service-tags {
+        gap: 0.4rem;
+      }
+
+      .service-tag {
+        font-size: 0.8rem;
+        padding: 0.2rem 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- header / brand -->
+    <header class="brand-bar">
+      <div class="logo">
+        <h1>Petercomplink <span>Enterprise</span></h1>
+        <small>ICT · Consultancy · Training</small>
+      </div>
+      <div class="contact-cta">
+        <div class="phone-badge"><i class="fas fa-phone-alt"></i> 0753 323202</div>
+        <a href="#ask" class="btn"><i class="fas fa-comment"></i> Ask a question</a>
+        <a href="#notes" class="btn btn-outline"><i class="fas fa-download"></i> Notes</a>
+      </div>
+    </header>
+
+    <!-- HERO with video from facebook -->
+    <div class="hero">
+      <div class="hero-text">
+        <h2>ICT support & <br><span class="highlight">data analysis</span> training</h2>
+        <p>SPSS · QuickBooks · Computer packages · Installation · Networking · Maintenance</p>
+        <div class="service-tags">
+          <span class="service-tag"><i class="fas fa-chart-bar"></i> SPSS</span>
+          <span class="service-tag"><i class="fas fa-book"></i> QuickBooks</span>
+          <span class="service-tag"><i class="fas fa-desktop"></i> Computer packages</span>
+          <span class="service-tag"><i class="fas fa-wrench"></i> Repair & maintenance</span>
+          <span class="service-tag"><i class="fas fa-network-wired"></i> Networking</span>
+        </div>
+        <p style="margin-top: 1.2rem; font-weight: 500; background: #f4ede2; padding: 0.4rem 1.2rem; border-radius: 40px; display: inline-block;">
+          <i class="fas fa-phone" style="color: #b57d3a;"></i> 0713483647 / 0753 323202
+        </p>
+      </div>
+      <div class="hero-video">
+        <!-- Facebook video embed (public) -->
+        <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fweb.facebook.com%2Fwatch%2F%3Fv%3D3581082798877379&show_text=false&width=476&t=0" 
+          width="100%" height="100%" style="border:none;overflow:hidden" 
+          scrolling="no" frameborder="0" allowfullscreen="true" 
+          allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+        </iframe>
+      </div>
+    </div>
+
+    <!-- services highlight -->
+    <h2 class="section-title">Our services</h2>
+    <div class="section-sub">ICT consultancy & training for individuals and businesses</div>
+
+    <div class="services-grid">
+      <div class="service-card"><i class="fas fa-laptop-code"></i><h3>Computer installation</h3><p>Hardware & software setup, system configuration and optimization.</p></div>
+      <div class="service-card"><i class="fas fa-chart-pie"></i><h3>Data analysis (SPSS)</h3><p>Statistical analysis, data interpretation, and research support.</p></div>
+      <div class="service-card"><i class="fas fa-calculator"></i><h3>QuickBooks training</h3><p>Bookkeeping, invoicing, payroll & financial reporting.</p></div>
+      <div class="service-card"><i class="fas fa-tools"></i><h3>Repair & maintenance</h3><p>Computer diagnostics, hardware repair, and performance tuning.</p></div>
+      <div class="service-card"><i class="fas fa-graduation-cap"></i><h3>Computer packages</h3><p>Microsoft Office, internet, email, and essential digital skills.</p></div>
+      <div class="service-card"><i class="fas fa-network-wired"></i><h3>Networking</h3><p>LAN/WAN setup, router configuration, and network troubleshooting.</p></div>
+    </div>
+
+    <!-- dual panel: notes + online teaching / ask -->
+    <div class="dual-panel" id="notes">
+      <!-- left: notes -->
+      <div class="panel">
+        <h3><i class="fas fa-file-pdf"></i> Student notes</h3>
+        <p style="color: #2f556b;">Enrolled students can download lecture notes & resources.</p>
+        <div class="note-download">
+          <span><i class="fas fa-sticky-note" style="color:#b57d3a;"></i> SPSS beginner guide</span>
+          <button class="download-btn" onclick="alert('📥 Downloading SPSS notes (sample)')"><i class="fas fa-download"></i> Download</button>
+        </div>
+        <div class="note-download">
+          <span><i class="fas fa-sticky-note" style="color:#b57d3a;"></i> QuickBooks essentials</span>
+          <button class="download-btn" onclick="alert('📥 Downloading QuickBooks notes')"><i class="fas fa-download"></i> Download</button>
+        </div>
+        <div class="note-download">
+          <span><i class="fas fa-sticky-note" style="color:#b57d3a;"></i> Computer packages (MS Office)</span>
+          <button class="download-btn" onclick="alert('📥 Downloading Office notes')"><i class="fas fa-download"></i> Download</button>
+        </div>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #3e6b84;"><i class="fas fa-info-circle"></i> More notes available for enrolled students.</p>
+      </div>
+
+      <!-- right: online teaching + ask question -->
+      <div class="panel" id="ask">
+        <h3><i class="fas fa-chalkboard-teacher"></i> Online class</h3>
+        <div class="online-class">
+          <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fweb.facebook.com%2Fwatch%2F%3Fv%3D3581082798877379&show_text=false&width=476&t=0" 
+            style="border:none;overflow:hidden" scrolling="no" frameborder="0" 
+            allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
+          </iframe>
+          <p><i class="fas fa-play-circle" style="color:#b57d3a;"></i> Watch our training session · Facebook video</p>
+        </div>
+
+        <!-- ask question block -->
+        <div class="question-box">
+          <h4 style="display: flex; gap: 8px;"><i class="fas fa-question-circle" style="color:#b57d3a;"></i> Ask a question</h4>
+          <textarea rows="2" placeholder="Type your question about SPSS, QuickBooks, training, etc." id="questionInput"></textarea>
+          <button class="btn" onclick="askQuestion()"><i class="fas fa-paper-plane"></i> Send question</button>
+          <div id="askFeedback" class="ask-feedback"></div>
+          <p style="margin-top: 0.8rem; font-size: 0.9rem; color: #154257;"><i class="fas fa-phone"></i> Or call: 0713483647 / 0753 323202</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- footer -->
+    <footer class="footer">
+      <div class="contact-info">
+        <i class="fas fa-phone-alt"></i> 0753 323202 <i class="fas fa-phone" style="margin-left: 10px;"></i> 0713483647
+        <span style="margin:0 8px;">|</span> <i class="fas fa-envelope"></i> petercomplink@ict.ke
+      </div>
+      <div>
+        <small>© 2026 Petercomplink Enterprise · ICT consultancy & training</small>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ask question function
+    function askQuestion() {
+      const input = document.getElementById('questionInput');
+      const feedback = document.getElementById('askFeedback');
+      const msg = input.value.trim();
+      if (msg === '') {
+        feedback.innerHTML = '⚠️ Please type your question.';
+        feedback.style.color = '#b34a3a';
+        return;
+      }
+      // simulate sending
+      feedback.innerHTML = `✅ Thank you! Your question has been sent. We'll reply shortly.`;
+      feedback.style.color = '#1b6d46';
+      input.value = '';
+      // optional: you can log or send to a backend
+      console.log('Question asked:', msg);
+      // in production you would POST to a server
+    }
+
+    // also allow Enter key in textarea (optional)
+    document.getElementById('questionInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        askQuestion();
+      }
+    });
+
+    // extra: download note buttons already use alert
+    // we also add small hover effect for download buttons
+    document.querySelectorAll('.download-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        // the alert is already in onclick, but we keep it.
+        // just add a tiny extra effect
+        this.style.backgroundColor = '#1d4a63';
+        setTimeout(() => { this.style.backgroundColor = ''; }, 150);
+      });
+    });
+  </script>
+
+</body>
+</html>
